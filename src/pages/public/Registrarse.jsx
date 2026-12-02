@@ -2,9 +2,8 @@ import { useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import useAuth from "../../hooks/useAuth";
 import { useSignUpMutation } from "../../hooks/useAuthMutations";
-import { useAuthStore } from "../../store/authStore";
-import { useCrearUsuarioYSesionMutate } from "../../stack/LoginStack";
 import { Eye, EyeOff } from "lucide-react";
+import { toast } from "sonner";
 
 const Registrarse = () => {
   const [email, setEmail] = useState("");
@@ -13,14 +12,16 @@ const Registrarse = () => {
   const [nombre, setNombre] = useState("");
   const { session } = useAuth();
   const signUpMutation = useSignUpMutation();
-  const asignarCredenciales = useAuthStore(
-    (state) => state.asignarCredenciales
-  );
-  const { isPending, mutate } = useCrearUsuarioYSesionMutate();
   const [registered, setRegistered] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (password.length < 8 || password.length > 20) {
+      toast.error("La contraseña debe tener entre 8 y 20 caracteres.");
+      return;
+    }
+
     try {
       const result = await signUpMutation.mutateAsync({
         email,
@@ -28,10 +29,12 @@ const Registrarse = () => {
         nombre,
       });
       if (result && result.success) {
+        toast.success("Cuenta creada correctamente. Revisa tu correo para verificarla.");
         setRegistered(true);
       }
     } catch (err) {
       console.error(err);
+      toast.error(err.message || "No se pudo crear la cuenta.");
     }
   };
 
@@ -111,8 +114,10 @@ const Registrarse = () => {
                   id="password"
                   name="password"
                   type={showPassword ? "text" : "password"}
-                  autoComplete="current-password"
+                  autoComplete="new-password"
                   required
+                  minLength={8}
+                  maxLength={20}
                   placeholder="Crea una contraseña"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -131,19 +136,14 @@ const Registrarse = () => {
             <div>
               <button
                 type="submit"
-                disabled={signUpMutation.isLoading}
+                disabled={signUpMutation.isPending}
                 className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
               >
-                {signUpMutation.isLoading
+                {signUpMutation.isPending
                   ? "Creando cuenta..."
                   : "Crear Cuenta"}
               </button>
             </div>
-            {signUpMutation.error && (
-              <p className="text-red-500 text-xs italic">
-                {signUpMutation.error?.message}
-              </p>
-            )}
           </form>
 
           <div className="mt-6">

@@ -173,11 +173,7 @@ export const useAuthStore = create((set, get) => ({
         return { success: true, redirectTo: "/" };
       }
 
-      const roleName = perfil.rol.nombre.trim().toLowerCase();
-      const isAdmin =
-        roleName === "administrador" || roleName === "superadministrador";
-
-      return { success: true, redirectTo: isAdmin ? "/admin" : "/" };
+      return { success: true, redirectTo: "/" };
     }
 
     set({ loading: false });

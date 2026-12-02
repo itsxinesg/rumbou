@@ -3,6 +3,11 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import useAuth from "../../hooks/useAuth";
 
 // --- Icon Components ---
+const HomeIcon = () => (
+  <span role="img" aria-label="Inicio">
+    🏠
+  </span>
+);
 const DashboardIcon = () => (
   <span role="img" aria-label="Dashboard">
     📊
@@ -79,6 +84,7 @@ const AdminLayout = () => {
   const correo = userProfile?.correo;
 
   const getActivePage = (pathname) => {
+    if (pathname === "/") return "Inicio";
     if (pathname === "/admin") return "Dashboard";
     if (pathname.startsWith("/admin/generar-masiva")) return "Gen. Masiva";
     if (pathname.startsWith("/admin/preguntas")) return "Preguntas";
@@ -108,6 +114,7 @@ const AdminLayout = () => {
   };
 
   const navItems = [
+    { icon: <HomeIcon />, text: "Inicio", to: "/" },
     { icon: <DashboardIcon />, text: "Dashboard", to: "/admin" },
     { icon: <BulkIcon />, text: "Gen. Masiva", to: "/admin/generar-masiva" },
     { icon: <QuestionsIcon />, text: "Preguntas", to: "/admin/preguntas" },

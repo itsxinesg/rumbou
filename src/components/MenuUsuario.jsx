@@ -5,7 +5,10 @@ import { useAuthStore } from "../store/auth.store";
 const MenuUsuario = ({ onSignOut, isSigningOut }) => {
   const [menuAbierto, setMenuAbierto] = useState(false);
   const navigate = useNavigate();
-  const { user } = useAuthStore();
+  const { user, userProfile } = useAuthStore();
+  const roleName = userProfile?.rol?.nombre?.trim().toLowerCase();
+  const isAdmin =
+    roleName === "administrador" || roleName === "superadministrador";
 
   const handleSignOut = async () => {
     if (isSigningOut) return; // Evitar múltiples clicks
@@ -92,6 +95,14 @@ const MenuUsuario = ({ onSignOut, isSigningOut }) => {
           >
             Mi Progreso
           </button>
+          {isAdmin && (
+            <button
+              onClick={() => handleMenuClick("/admin")}
+              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+            >
+              Panel de Administración
+            </button>
+          )}
           <div className="border-t border-gray-200 my-1"></div>
           <button
             onClick={handleSignOut}

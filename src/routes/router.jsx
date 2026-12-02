@@ -11,22 +11,22 @@ const HomeUser = lazy(() => import("../pages/private/HomeUser"));
 const MateriaExamen = lazy(() => import("../pages/public/MateriaExamen"));
 const PaginaExamen = lazy(() => import("../pages/public/PaginaExamen"));
 const ResultadosExamen = lazy(() => import("../pages/public/ResultadosExamen"));
-const VisualizarIntentoExamen = lazy(() =>
-  import("../pages/public/VisualizarIntentoExamen")
+const VisualizarIntentoExamen = lazy(
+  () => import("../pages/public/VisualizarIntentoExamen"),
 );
 const Premium = lazy(() => import("../pages/public/PremiumPage"));
 
 const Registrarse = lazy(() => import("../pages/public/Registrarse"));
 const IniciarSesion = lazy(() => import("../pages/public/IniciarSesion"));
 const RecuperarCuenta = lazy(() => import("../pages/public/RecuperarCuenta"));
-const ActualizarPassword = lazy(() =>
-  import("../pages/public/ActualizarPassword")
+const ActualizarPassword = lazy(
+  () => import("../pages/public/ActualizarPassword"),
 );
 const VerificarCuenta = lazy(() => import("../pages/public/VerificarCuenta"));
 const NotAuthorized = lazy(() => import("../pages/public/NotAuthorized"));
 const Nosotros = lazy(() => import("../pages/public/Nosotros"));
-const ProcesarResultado = lazy(() =>
-  import("../pages/public/ProcesarResultado")
+const ProcesarResultado = lazy(
+  () => import("../pages/public/ProcesarResultado"),
 );
 const Materias = lazy(() => import("../pages/public/Materias"));
 
@@ -35,18 +35,18 @@ const Perfil = lazy(() => import("../pages/private/Perfil"));
 const MisCursos = lazy(() => import("../pages/private/MisCursos"));
 const MiProgreso = lazy(() => import("../pages/private/MiProgreso"));
 const ExamenDetalle = lazy(() => import("../pages/private/ExamenDetalle"));
-const PremiumConfiguracion = lazy(() =>
-  import("../pages/private/PremiumConfiguracion")
+const PremiumConfiguracion = lazy(
+  () => import("../pages/private/PremiumConfiguracion"),
 );
 const PremiumExamen = lazy(() => import("../pages/private/PremiumExamen"));
-const ProcesarResultadoSimulacro = lazy(() =>
-  import("../pages/private/ProcesarResultadoSimulacro")
+const ProcesarResultadoSimulacro = lazy(
+  () => import("../pages/private/ProcesarResultadoSimulacro"),
 );
-const ResultadoSimulacro = lazy(() =>
-  import("../pages/private/ResultadoSimulacro")
+const ResultadoSimulacro = lazy(
+  () => import("../pages/private/ResultadoSimulacro"),
 );
-const VisualizarIntentoSimulacro = lazy(() =>
-  import("../pages/private/VisualizarIntentoSimulacro")
+const VisualizarIntentoSimulacro = lazy(
+  () => import("../pages/private/VisualizarIntentoSimulacro"),
 );
 
 // Lazy loading de componentes admin
@@ -56,11 +56,11 @@ const PreguntasAdmin = lazy(() => import("../pages/admin/Preguntas"));
 const GenerarAdmin = lazy(() => import("../pages/admin/Generar"));
 const CargarDocumentos = lazy(() => import("../pages/admin/CargarDocumentos"));
 const MateriasAdmin = lazy(() => import("../pages/admin/Materias"));
-const GestionarUniversidades = lazy(() =>
-  import("../pages/admin/GestionarUniversidades")
+const GestionarUniversidades = lazy(
+  () => import("../pages/admin/GestionarUniversidades"),
 );
-const GestionarUsuarios = lazy(() =>
-  import("../pages/admin/GestionarUsuarios")
+const GestionarUsuarios = lazy(
+  () => import("../pages/admin/GestionarUsuarios"),
 );
 const Estadisticas = lazy(() => import("../pages/admin/Estadisticas"));
 
@@ -78,12 +78,8 @@ export const PrivateRoute = () => {
 };
 
 export const HomePage = () => {
-  const { session, userProfile } = useAuth();
-  const roleName = userProfile?.rol?.nombre?.toLowerCase() || "";
-  const isAdmin =
-    roleName === "administrador" || roleName === "superadministrador";
-
-  return session && !isAdmin ? <HomeUser /> : <Home />;
+  const { session } = useAuth();
+  return session ? <HomeUser /> : <Home />;
 };
 
 const MisRutas = () => {

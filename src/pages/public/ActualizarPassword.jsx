@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useActualizarContrasenaMutate } from "../../hooks/useAuthMutations";
-import { Toaster, toast } from "sonner";
+import { toast } from "sonner";
 import { Eye, EyeOff, LockKeyhole } from "lucide-react";
 import supabaseCliente from "../../supabase/supabase";
 
@@ -37,8 +37,8 @@ const ActualizarPassword = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (password.length < 6) {
-      toast.error("La contraseña debe tener al menos 6 caracteres.");
+    if (password.length < 8 || password.length > 20) {
+      toast.error("La contraseña debe tener entre 8 y 20 caracteres.");
       return;
     }
 
@@ -53,8 +53,6 @@ const ActualizarPassword = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <Toaster position="top-center" richColors />
-
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
           <div className="sm:mx-auto sm:w-full sm:max-w-md mb-8 text-center">
@@ -84,6 +82,8 @@ const ActualizarPassword = () => {
                   name="password"
                   type={showPassword ? "text" : "password"}
                   required
+                  minLength={8}
+                  maxLength={20}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm pr-10"
@@ -113,6 +113,8 @@ const ActualizarPassword = () => {
                   name="confirmPassword"
                   type={showPassword ? "text" : "password"}
                   required
+                  minLength={8}
+                  maxLength={20}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm pr-10"
