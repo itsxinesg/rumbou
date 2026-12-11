@@ -12,7 +12,6 @@ import {
 } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { setAuthErrorHandler } from "./supabase/interceptors";
-import { Toaster } from "sonner";
 
 const queryClient = new QueryClient();
 function App() {
@@ -53,7 +52,6 @@ function App() {
         <ScrollToTop />
         <MisRutas />
       </BrowserRouter>
-      <Toaster position="bottom-center" richColors />
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   );

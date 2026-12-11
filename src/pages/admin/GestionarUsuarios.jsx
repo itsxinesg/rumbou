@@ -1,6 +1,6 @@
 import { useState } from "react";
 import supabaseCliente from "../../supabase/supabase";
-import { toast } from "sonner";
+import { Toaster, toast } from "sonner";
 import useAuth from "../../hooks/useAuth";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
@@ -105,6 +105,7 @@ const GestionarUsuarios = () => {
 
   return (
     <div className="p-4 relative">
+      <Toaster richColors />
       <h1 className="text-2xl font-bold mb-4">Gestionar Usuarios</h1>
 
       {miRol === 3 && (

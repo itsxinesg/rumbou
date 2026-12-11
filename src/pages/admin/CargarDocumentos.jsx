@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { extractQuestionsFromFiles } from "../../utils/ai";
-import { toast } from "sonner";
+import { Toaster, toast } from "sonner";
 import {
   Trash2,
   Upload,
@@ -447,6 +447,8 @@ const CargarDocumentos = () => {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-6xl">
+      <Toaster position="top-right" richColors />
+
       <div className="flex justify-between items-center mb-8">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">
