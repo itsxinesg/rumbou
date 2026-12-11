@@ -152,3 +152,31 @@ Si deseas colaborar o sugerir mejoras:
 ## 🧾 Licencia
 
 Este proyecto fue desarrollado con fines **académicos** como parte del **Proyecto Final del Curso Integrador 1**, y puede ser adaptado para usos educativos o demostrativos.
+
+
+---
+
+## 🆕 Mejoras incorporadas
+
+- **Dificultades con nombres juveniles:** Modo Chill, Modo Pro y Modo Élite. Los valores internos (`Facil`, `Intermedio`, `Avanzado`) se mantienen para conservar compatibilidad con los registros y filtros existentes.
+- **Contraseñas:** el formulario de registro valida un mínimo de 8 y un máximo de 20 caracteres.
+- **Test diagnóstico inicial:** al ingresar por primera vez con una cuenta de estudiante, se solicita un test de cinco preguntas. El resultado recomienda un nivel y queda registrado en el navegador por usuario.
+- **Medios de pago:** se añadió una pantalla con Yape, Plin y Visa/Mastercard, accesible desde los planes Premium.
+- **Aislamiento de lógica:** se creó `src/domain/` para reglas de validación, niveles y evaluación diagnóstica, y `src/services/` para servicios de la aplicación.
+
+### Importante sobre los pagos
+La pantalla de medios de pago es una interfaz preparada, pero **no procesa cobros reales todavía**. Para habilitar transacciones se necesita elegir y configurar un proveedor de pagos, credenciales privadas en backend y los datos comerciales/QR de Yape o Plin. No se deben guardar datos de tarjetas directamente en el frontend.
+
+### Carpetas nuevas
+```text
+src/
+├── domain/
+│   ├── exams/difficultyLabels.js
+│   ├── onboarding/diagnosticTest.js
+│   └── validations/passwordRules.js
+├── services/
+│   └── paymentMethods.js
+└── pages/private/
+    ├── DiagnosticTest.jsx
+    └── PaymentPage.jsx
+```

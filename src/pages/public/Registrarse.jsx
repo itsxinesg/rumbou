@@ -2,8 +2,10 @@ import { useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import useAuth from "../../hooks/useAuth";
 import { useSignUpMutation } from "../../hooks/useAuthMutations";
+import { useAuthStore } from "../../store/authStore";
+import { useCrearUsuarioYSesionMutate } from "../../stack/LoginStack";
 import { Eye, EyeOff } from "lucide-react";
-import { toast } from "sonner";
+import { validatePassword, PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH } from "../../domain/validations/passwordRules";
 
 const Registrarse = () => {
   const [email, setEmail] = useState("");
@@ -12,16 +14,18 @@ const Registrarse = () => {
   const [nombre, setNombre] = useState("");
   const { session } = useAuth();
   const signUpMutation = useSignUpMutation();
+  const asignarCredenciales = useAuthStore(
+    (state) => state.asignarCredenciales
+  );
+  const { isPending, mutate } = useCrearUsuarioYSesionMutate();
   const [registered, setRegistered] = useState(false);
+  const [passwordError, setPasswordError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (password.length < 8 || password.length > 20) {
-      toast.error("La contraseña debe tener entre 8 y 20 caracteres.");
-      return;
-    }
-
+    const validationMessage = validatePassword(password);
+    setPasswordError(validationMessage);
+    if (validationMessage) return;
     try {
       const result = await signUpMutation.mutateAsync({
         email,
@@ -29,12 +33,10 @@ const Registrarse = () => {
         nombre,
       });
       if (result && result.success) {
-        toast.success("Cuenta creada correctamente. Revisa tu correo para verificarla.");
         setRegistered(true);
       }
     } catch (err) {
       console.error(err);
-      toast.error(err.message || "No se pudo crear la cuenta.");
     }
   };
 
@@ -114,11 +116,11 @@ const Registrarse = () => {
                   id="password"
                   name="password"
                   type={showPassword ? "text" : "password"}
-                  autoComplete="new-password"
+                  autoComplete="current-password"
                   required
-                  minLength={8}
-                  maxLength={20}
-                  placeholder="Crea una contraseña"
+                  minLength={PASSWORD_MIN_LENGTH}
+                  maxLength={PASSWORD_MAX_LENGTH}
+                  placeholder="Entre 8 y 20 caracteres"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm pr-10"
@@ -131,19 +133,30 @@ const Registrarse = () => {
                   {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                 </button>
               </div>
+              <p className="mt-2 text-xs text-gray-500">
+                Usa entre {PASSWORD_MIN_LENGTH} y {PASSWORD_MAX_LENGTH} caracteres.
+              </p>
+              {passwordError && (
+                <p className="mt-1 text-xs text-red-600" role="alert">{passwordError}</p>
+              )}
             </div>
 
             <div>
               <button
                 type="submit"
-                disabled={signUpMutation.isPending}
+                disabled={signUpMutation.isPending || isPending}
                 className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
               >
-                {signUpMutation.isPending
+                {signUpMutation.isPending || isPending
                   ? "Creando cuenta..."
                   : "Crear Cuenta"}
               </button>
             </div>
+            {signUpMutation.error && (
+              <p className="text-red-500 text-xs italic">
+                {signUpMutation.error?.message}
+              </p>
+            )}
           </form>
 
           <div className="mt-6">

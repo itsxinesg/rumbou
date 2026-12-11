@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import XSVG from "../assets/XSVG";
+import { getDifficultyLabel } from "../domain/exams/difficultyLabels";
 
 const ModalConfirmacionConfExamen = ({
   isOpen,
@@ -61,7 +62,7 @@ const ModalConfirmacionConfExamen = ({
                 {/* <BarChart3 className="w-5 h-5 text-green-600 mr-2" /> */}
                 <span className="font-medium text-green-900">Dificultad</span>
               </div>
-              <p className="text-green-800">{examConfig.dificultad}</p>
+              <p className="text-green-800">{getDifficultyLabel(examConfig.dificultad)}</p>
             </div>
 
             <div className="bg-orange-50 rounded-xl p-4 m-0">

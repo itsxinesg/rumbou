@@ -3,11 +3,6 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import useAuth from "../../hooks/useAuth";
 
 // --- Icon Components ---
-const HomeIcon = () => (
-  <span role="img" aria-label="Inicio">
-    🏠
-  </span>
-);
 const DashboardIcon = () => (
   <span role="img" aria-label="Dashboard">
     📊
@@ -84,7 +79,6 @@ const AdminLayout = () => {
   const correo = userProfile?.correo;
 
   const getActivePage = (pathname) => {
-    if (pathname === "/") return "Inicio";
     if (pathname === "/admin") return "Dashboard";
     if (pathname.startsWith("/admin/generar-masiva")) return "Gen. Masiva";
     if (pathname.startsWith("/admin/preguntas")) return "Preguntas";
@@ -94,6 +88,7 @@ const AdminLayout = () => {
     if (pathname.startsWith("/admin/materias")) return "Materias";
     if (pathname.startsWith("/admin/universidades")) return "Universidades";
     if (pathname.startsWith("/admin/usuarios")) return "Usuarios";
+    if (pathname.startsWith("/admin/pagos")) return "Pagos";
     if (pathname.startsWith("/admin/estadisticas")) return "Estadísticas";
 
     return "";
@@ -114,7 +109,6 @@ const AdminLayout = () => {
   };
 
   const navItems = [
-    { icon: <HomeIcon />, text: "Inicio", to: "/" },
     { icon: <DashboardIcon />, text: "Dashboard", to: "/admin" },
     { icon: <BulkIcon />, text: "Gen. Masiva", to: "/admin/generar-masiva" },
     { icon: <QuestionsIcon />, text: "Preguntas", to: "/admin/preguntas" },
@@ -126,6 +120,7 @@ const AdminLayout = () => {
       to: "/admin/universidades",
     },
     { icon: <UsersIcon />, text: "Usuarios", to: "/admin/usuarios" },
+    { icon: <span role="img" aria-label="Pagos">💳</span>, text: "Pagos", to: "/admin/pagos" },
     { icon: <StatsIcon />, text: "Estadísticas", to: "/admin/estadisticas" },
     {
       icon: <MaterialsIcon />,

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useAuthStore } from "../../store/auth.store";
 import { useRecuperarContrasenaMutate } from "../../hooks/useAuthMutations"; // Ajusta la ruta si es necesario
-import { toast } from "sonner";
+import { Toaster, toast } from "sonner";
 
 const RecuperarCuenta = () => {
   const { session } = useAuthStore();
@@ -34,6 +34,9 @@ const RecuperarCuenta = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+      {/* Agregamos el Toaster para las notificaciones */}
+      <Toaster position="top-center" richColors />
+
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
           <div className="sm:mx-auto sm:w-full sm:max-w-md mb-8">

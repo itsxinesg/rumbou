@@ -39,7 +39,10 @@ const IniciarSesion = () => {
   // Efecto para manejar redirección cuando ya hay sesión y perfil cargado
   useEffect(() => {
     if (session && userProfile && !isSubmitting) {
-      setRedirectTo("/");
+      const roleName = userProfile.rol?.nombre?.trim().toLowerCase();
+      const isAdmin =
+        roleName === "administrador" || roleName === "superadministrador";
+      setRedirectTo(isAdmin ? "/admin" : "/");
     }
   }, [session, userProfile, isSubmitting]);
 

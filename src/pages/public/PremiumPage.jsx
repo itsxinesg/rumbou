@@ -127,9 +127,9 @@ const PremiumPage = () => {
                 Modo examen completo
               </li>
             </ul>
-            <button className="mt-8 w-full py-3 px-6 bg-white text-blue-600 rounded-lg font-semibold shadow-md hover:bg-gray-100 transition-colors cursor-pointer">
-              Obtener Premium
-            </button>
+            <Link to="/pagos?plan=mensual" className="mt-8 block w-full py-3 px-6 text-center bg-white text-blue-600 rounded-lg font-semibold shadow-md hover:bg-gray-100 transition-colors">
+              Elegir medio de pago
+            </Link>
           </div>
 
           {/* Annual Plan */}
@@ -153,9 +153,9 @@ const PremiumPage = () => {
                 Material exclusivo
               </li>
             </ul>
-            <button className="mt-8 w-full py-3 px-6 bg-blue-600 text-white rounded-lg font-semibold shadow-md hover:bg-blue-700 transition-colors relative cursor-pointer">
-              Ahorrar 17%
-            </button>
+            <Link to="/pagos?plan=anual" className="mt-8 block w-full py-3 px-6 text-center bg-blue-600 text-white rounded-lg font-semibold shadow-md hover:bg-blue-700 transition-colors relative">
+              Elegir medio de pago
+            </Link>
           </div>
         </div>
       </div>

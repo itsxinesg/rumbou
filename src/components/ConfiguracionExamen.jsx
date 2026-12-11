@@ -1,17 +1,22 @@
 import { useState } from "react";
 import ModalConfirmacionConfExamen from "./ModalConfirmacionConfExamen";
 import { Navigate } from "react-router-dom";
+import { DIFFICULTY_OPTIONS } from "../domain/exams/difficultyLabels";
 import usePreguntasSubmateria from "../hooks/usePreguntasSubmateria";
 import useConfiguracionExamen from "../hooks/useConfiguracionExamen";
 import useResultadoExamen from "../hooks/useResultadoExamen";
+import useAuth from "../hooks/useAuth";
 
 const ConfiguracionExamen = ({ materia }) => {
+  const { user } = useAuth();
   const { cargarSubmaterias } = usePreguntasSubmateria();
   const { cargarConfiguracionExamen, cargarTiempoRestante } =
     useConfiguracionExamen();
   const { opcionesSubMaterias } = materia;
   const [subMateriaSeleccionada, setSubMateriaSeleccionada] = useState("");
-  const [dificultadSeleccionada, setDificultadSeleccionada] = useState("");
+  const [dificultadSeleccionada, setDificultadSeleccionada] = useState(
+    () => user?.id ? localStorage.getItem(`rumbou-diagnostic-level-${user.id}`) || "" : ""
+  );
   const [mostrarModal, setMostrarModal] = useState(false);
   const [redirigir, setRedirigir] = useState(false);
   const { limpiarResultados, limpiarResultadosLocalStorage } =
@@ -92,9 +97,11 @@ const ConfiguracionExamen = ({ materia }) => {
             <option value="" disabled>
               Selecciona
             </option>
-            <option value="Facil">Facil</option>
-            <option value="Intermedio">Intermedio</option>
-            <option value="Avanzado">Avanzado</option>
+            {DIFFICULTY_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label} — {option.description}
+              </option>
+            ))}
           </select>
         </div>
       </div>

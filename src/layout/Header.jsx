@@ -12,11 +12,8 @@ const Header = () => {
   const navigate = useNavigate();
   const location = useLocation(); // 2. Hook para saber la ruta actual (útil para el menú móvil)
 
-  const { session, user, userProfile, loading } = useAuth(); // (Nota: quité 'signOut' aquí porque usas la mutación)
+  const { session, user, loading } = useAuth(); // (Nota: quité 'signOut' aquí porque usas la mutación)
   const signOutMutation = useSignOutMutation();
-  const roleName = userProfile?.rol?.nombre?.trim().toLowerCase();
-  const isAdmin =
-    roleName === "administrador" || roleName === "superadministrador";
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -264,18 +261,6 @@ const Header = () => {
                         >
                           Mi Progreso
                         </button>
-                        {isAdmin && (
-                          <button
-                            onClick={() => handleMovilLinkClick("/admin")}
-                            className={`block w-full text-left transition-colors py-2 ${
-                              location.pathname.startsWith("/admin")
-                                ? "text-blue-600 font-medium"
-                                : "text-gray-600 hover:text-blue-500"
-                            }`}
-                          >
-                            Panel de Administración
-                          </button>
-                        )}
                       </div>
                     </div>
                     <button
